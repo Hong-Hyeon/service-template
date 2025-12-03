@@ -1,0 +1,144 @@
+[project]
+name = "service-template"
+version = "1.0.0"
+description = "FastAPI + gRPC + GraphQL 기반 마이크로서비스 템플릿"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Backend Team" }
+]
+
+dependencies = [
+    # ===================
+    # FastAPI
+    # ===================
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+    "pydantic>=2.5.3",
+    "pydantic-settings>=2.1.0",
+
+    # ===================
+    # Database
+    # ===================
+    "sqlalchemy[asyncio]>=2.0.25",
+    "asyncpg>=0.29.0",
+    "alembic>=1.13.1",
+
+    # ===================
+    # Redis
+    # ===================
+    "redis>=5.0.1",
+
+    # ===================
+    # Kafka
+    # ===================
+    "aiokafka>=0.10.0",
+
+    # ===================
+    # gRPC
+    # ===================
+    "grpcio>=1.60.0",
+    "grpcio-tools>=1.60.0",
+    "grpcio-reflection>=1.60.0",
+    "protobuf>=4.25.2",
+
+    # ===================
+    # GraphQL
+    # ===================
+    "strawberry-graphql[fastapi]>=0.217.1",
+
+    # ===================
+    # Logging
+    # ===================
+    "structlog>=24.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    # Testing
+    "pytest>=7.4.4",
+    "pytest-asyncio>=0.23.3",
+    "pytest-cov>=4.1.0",
+    "httpx>=0.26.0",
+    "testcontainers>=3.7.1",
+    "aiosqlite>=0.19.0",
+
+    # Linting & Formatting
+    "black>=24.1.1",
+    "isort>=5.13.2",
+    "ruff>=0.1.14",
+    "mypy>=1.8.0",
+
+    # Types
+    "types-redis>=4.6.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=7.4.4",
+    "pytest-asyncio>=0.23.3",
+    "pytest-cov>=4.1.0",
+    "httpx>=0.26.0",
+    "testcontainers>=3.7.1",
+    "aiosqlite>=0.19.0",
+    "black>=24.1.1",
+    "isort>=5.13.2",
+    "ruff>=0.1.14",
+    "mypy>=1.8.0",
+    "types-redis>=4.6.0",
+]
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+  | \.venv
+  | generated
+  | migrations
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 88
+known_first_party = ["src"]
+sections = ["FUTURE", "STDLIB", "THIRDPARTY", "FIRSTPARTY", "LOCALFOLDER"]
+
+[tool.ruff]
+line-length = 88
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # Pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+

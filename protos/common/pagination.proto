@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package common;
+
+option go_package = "github.com/company/protos/common;common";
+
+// 페이지네이션 요청
+message Pagination {
+  int32 page_size = 1;   // 페이지 크기 (기본: 20, 최대: 100)
+  string page_token = 2; // 다음 페이지 토큰
+}
+
+// 페이지네이션 정보
+message PaginationInfo {
+  int32 total_count = 1;      // 전체 개수
+  bool has_next_page = 2;     // 다음 페이지 존재 여부
+  string next_page_token = 3; // 다음 페이지 토큰
+}
+
